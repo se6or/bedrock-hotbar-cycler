@@ -15,7 +15,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate pack JSON
+        run: |
+          python - <<'PY'
+          import json
+          for path in ("manifest.json", "ui/hud_screen.json"):
+              with open(path, encoding="utf-8") as file:
+                  json.load(file)
+              print(f"Valid JSON: {path}")
+          PY
+
       - name: Package resource pack
         run: |
-          mkdir -p dist
-          cd pack
+          mkdir -p dist/package/ui
+          cp manifest.json dist/package/
+          cp ui/hud_screen.json dist/package/ui/
+          cd dist/package
+          zip -r ../Hotbar-Cycler-0.1.2.mcpack .
+
+      - name: Upload MCpack
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hotbar-Cycler-0.1.2
+          path: dist/Hotbar-Cycler-0.1.2.mcpack
+          if-no-files-found: error

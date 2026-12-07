@@ -2,22 +2,19 @@
 
 Experimental Minecraft Bedrock resource-pack prototype for mobile touch controls.
 
-## Goal
-Add one on-screen button that advances the selected hotbar slot by one position per tap.
+## Diagnostic 0.1.5
+This branch isolates the button mapping from the pointer flags used in 0.1.4.
 
-## Prototype 0.1.4
-- Targets Minecraft Bedrock 1.26.62.
-- Adds pointer/input listening flags to the HUD button to test touch handling alongside the camera/look control.
-- Sets event consumption off on the button and its mapping to reduce interference with other touch controls.
-- Keeps the mapping to `button.hotbar_inventory_right`.
+- Removes the experimental pointer/input flags and event-consumption overrides.
+- Maps a tap (`button.menu_select`) to `button.inventory_right`.
+- Mojang's current sample HUD globally maps `button.inventory_right` to `button.hotbar_inventory_right`.
 
-## Important limitations
-This is an experimental JSON UI test, not a confirmed fix. The new input flags are documented JSON UI properties, but their behavior with simultaneous touches must be tested on the iPad. It does not yet include an in-game settings screen or adjustable size/opacity/direction.
+This is a diagnostic hypothesis, not a confirmed fix. It tests whether routing through the native inventory-right input path behaves better on touch devices.
 
-JSON UI compatibility can change between Bedrock releases, and some newer interface screens are not editable through resource packs.
+## Test
+Import this branch's MCpack into a test world and activate it. Test one tap on the custom arrow without touching the camera. Compare with 0.1.4 and report whether the selected hotbar slot advances once, repeatedly, or not at all.
 
-## Install and test
-Import the updated `.mcpack`, activate it in a test world's Resource Packs, and make sure only one Hotbar Cycler version is active. Test tapping the button with one finger while not touching the camera area. If the issue remains, report exactly what happens.
+The default `main` branch remains unchanged. This branch does not add in-game customization settings.
 
 ## License
 MIT

@@ -1,37 +1,21 @@
 # Bedrock Hotbar Cycler
 
-A Minecraft Bedrock resource-pack experiment for iPad/mobile touch controls.
+Experimental Minecraft Bedrock resource-pack prototype for mobile touch controls.
 
 ## Goal
+Add one on-screen button that advances the selected hotbar slot by one position per tap.
 
-Add one on-screen button that advances the selected hotbar slot by one position per tap, cycling through all 9 slots.
+## Prototype 0.1.1
+- Corrected the HUD injection to modify the existing `hud_content.controls` array rather than redefining `hud_screen`.
+- Adds a 40x40 touch button near the lower-right HUD area.
+- Maps a press to Bedrock's existing `button.inventory_right` action.
+- Intended first compatibility test: Minecraft Bedrock 1.26.60.4 on Android.
 
-Planned options:
-- Enable/disable by activating or deactivating the resource pack
-- Button size and opacity
-- Right-only or left-only cycling
-- Position customization
-
-## Current status
-
-**Prototype / unverified.** The first experiment tests whether a custom HUD button can invoke Bedrock's existing `button.inventory_right` action on touch devices.
-
-This is not yet a confirmed working add-on. Minecraft Bedrock's JSON UI behavior varies by game version and platform, and newer Ore UI implementations may not support resource-pack UI overrides. No release is available until the button is tested in-game on iPad.
+## Important limitations
+This is still an unverified JSON UI experiment. The button may not render or the input mapping may not be accepted on the target client. It does not yet include an in-game settings screen, adjustable size/opacity, or a left/right toggle. Those will only be added after the basic button is confirmed working.
 
 ## Install
-
-There is no installable release yet. A tested `.mcpack` will be published here after in-game validation.
-
-## Development
-
-- Target: Minecraft Bedrock on iPadOS
-- Pack type: Resource Pack (JSON UI experiment)
-- No Behavior Pack or Script API dependency in the initial prototype
-
-## Compatibility
-
-The pack only aims to add a HUD control. It does not modify worlds, player inventories, or server data. Disable or remove the resource pack from the world's Resource Packs settings to revert.
+Import the `.mcpack`, activate it in a test world's Resource Packs, then enter the world. If it fails, disable the pack and share the Content Log errors.
 
 ## License
-
 MIT

@@ -1,0 +1,38 @@
+name: Package Resource Pack
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "manifest.json"
+      - "ui/**"
+      - ".github/workflows/package.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create mcpack
+        run: |
+          mkdir -p dist
+          zip -r dist/hotbar-cycler-prototype.mcpack manifest.json ui
+
+      - name: Verify package structure
+        run: |
+          unzip -l dist/hotbar-cycler-prototype.mcpack
+          unzip -p dist/hotbar-cycler-prototype.mcpack manifest.json | python -m json.tool >/dev/null
+
+      - name: Upload mcpack artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hotbar-cycler-prototype
+          path: dist/hotbar-cycler-prototype.mcpack
+          if-no-files-found: error
+          retention-days: 14

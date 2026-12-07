@@ -2,16 +2,10 @@
   "namespace": "hud",
   "hotbar_cycler_button": {
     "type": "button",
-    "size": [
-      40,
-      40
-    ],
+    "size": [40, 40],
     "anchor_from": "bottom_right",
     "anchor_to": "bottom_right",
-    "offset": [
-      -24,
-      -112
-    ],
+    "offset": [-24, -112],
     "layer": 90,
     "alpha": 0.8,
     "controls": [
@@ -19,10 +13,7 @@
         "arrow": {
           "type": "label",
           "text": "›",
-          "size": [
-            "100%",
-            "100%"
-          ],
+          "size": ["100%", "100%"],
           "text_alignment": "center",
           "font_size": "large",
           "color": "$white",
@@ -33,12 +24,12 @@
     "button_mappings": [
       {
         "from_button_id": "button.menu_select",
-        "to_button_id": "button.inventory_right",
+        "to_button_id": "button.hotbar_inventory_right",
         "mapping_type": "pressed"
       }
     ]
   },
-  "hud_content": {
+  "root_panel": {
     "modifications": [
       {
         "array_name": "controls",

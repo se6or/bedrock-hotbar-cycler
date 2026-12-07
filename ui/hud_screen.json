@@ -1,0 +1,48 @@
+{
+  "namespace": "hud",
+  "hotbar_cycler_button": {
+    "type": "button",
+    "size": [36, 36],
+    "anchor_from": "bottom_right",
+    "anchor_to": "bottom_right",
+    "offset": [-24, -112],
+    "layer": 90,
+    "alpha": 0.75,
+    "controls": [
+      {
+        "arrow": {
+          "type": "label",
+          "text": "›",
+          "size": ["100%", "100%"],
+          "text_alignment": "center",
+          "font_size": "large",
+          "color": "$white",
+          "layer": 91
+        }
+      }
+    ],
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.inventory_right",
+        "mapping_type": "pressed"
+      }
+    ]
+  },
+  "hud_screen@common.base_screen": {
+    "always_accepts_input": true,
+    "hud_content": {
+      "modifications": [
+        {
+          "array_name": "controls",
+          "operation": "insert_front",
+          "value": [
+            {
+              "hotbar_cycler_button@hud.hotbar_cycler_button": {}
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

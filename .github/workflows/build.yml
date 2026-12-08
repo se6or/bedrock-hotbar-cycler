@@ -2,7 +2,7 @@ name: Build Hotbar Cycler
 
 on:
   push:
-    branches: [main, diagnostic-0.1.5-native-input]
+    branches: [main, diagnostic-0.1.5-native-input, diagnostic-0.1.6-correct-hotbar-action]
   workflow_dispatch:
 
 permissions:
@@ -31,11 +31,11 @@ jobs:
           cp manifest.json dist/package/
           cp ui/hud_screen.json dist/package/ui/
           cd dist/package
-          zip -r ../Hotbar-Cycler-0.1.5.mcpack .
+          zip -r ../Hotbar-Cycler-0.1.6.mcpack .
 
       - name: Upload MCpack
         uses: actions/upload-artifact@v4
         with:
-          name: Hotbar-Cycler-0.1.5
-          path: dist/Hotbar-Cycler-0.1.5.mcpack
+          name: Hotbar-Cycler-0.1.6
+          path: dist/Hotbar-Cycler-0.1.6.mcpack
           if-no-files-found: error

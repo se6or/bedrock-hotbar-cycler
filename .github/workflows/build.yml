@@ -31,11 +31,11 @@ jobs:
           cp manifest.json dist/package/
           cp ui/hud_screen.json dist/package/ui/
           cd dist/package
-          zip -r ../Hotbar-Cycler-0.1.6.mcpack .
+          zip -r ../Hotbar-Cycler-0.1.9.mcpack .
 
       - name: Upload MCpack
         uses: actions/upload-artifact@v4
         with:
-          name: Hotbar-Cycler-0.1.6
-          path: dist/Hotbar-Cycler-0.1.6.mcpack
+          name: Hotbar-Cycler-0.1.9
+          path: dist/Hotbar-Cycler-0.1.9.mcpack
           if-no-files-found: error

@@ -2,27 +2,35 @@
 
 Experimental Minecraft Bedrock resource-pack prototype for mobile touch controls.
 
-## Current prototype: 0.1.4
+## Configure the button before building
 
-- Targets Minecraft Bedrock 1.26.62.
+Edit `config.json` in GitHub, then commit the change to run the build:
+
+- `enabled`: include or omit the button in the generated pack
+- `size`: button width and height in pixels (24–96)
+- `opacity`: transparency from 0.1 to 1.0
+- `position.anchor`: one of the nine screen anchors
+- `position.offset_x` and `offset_y`: pixel offsets from that anchor
+- `direction`: `left` or `right`
+
+These are **build-time settings**, not an in-game settings screen. To apply changes, rebuild and import the new MCpack. Only one version of this pack should be active.
+
+## Current prototype: 0.1.5
+
+- Targets the current project baseline Minecraft Bedrock 1.26.62.
 - Adds a HUD button intended to advance the selected hotbar slot.
-- Maps a tap (`button.menu_select`) to `button.hotbar_inventory_right`.
-- Includes pointer/input flags intended to reduce interference with camera touch input.
+- Uses the corresponding left/right hotbar inventory action based on config.
+- Generates the MCpack from `config.json` and validates the generated JSON.
 
 ## Known limitations
 
-- The one-finger tap behavior is **not confirmed** on iPad. In the reported test, the button only triggered when a second finger interacted with the camera. The current resource-pack mapping has not solved that issue.
-- There is no working in-game settings panel yet.
-- Size, position, opacity, enable/disable, and direction are currently fixed in `ui/hud_screen.json`; changing them requires editing the pack and rebuilding it.
-- Resource-pack Pack Settings are not documented as inputs to JSON UI layout properties. Their documented Molang access is for resource-pack rendering systems such as render controllers, animations, particles, and entity definitions. Adding sliders to the manifest would therefore not prove that the HUD button can use them.
+- The one-finger tap behavior is **not confirmed** on iPad. Earlier tests required a second finger interacting with the camera; this build does not claim to fix that input issue.
+- There is no supported, verified way for a Resource Pack to expose these JSON UI layout values as live in-game sliders. The settings are therefore edited in `config.json` and applied at build time.
+- This remains a prototype. The left direction mapping is included for testing and is not yet confirmed on iPad.
 
 ## Build
 
-GitHub Actions validates the manifest and HUD JSON, checks that the intended hotbar mapping is present, and packages an MCpack. The artifact filename is derived from the version in `manifest.json`.
-
-## Install and test
-
-Import the generated `.mcpack`, activate it in a test world's Resource Packs, and make sure only one Hotbar Cycler version is active. Test the button with one finger while leaving the camera area untouched. This build is a prototype, not a confirmed fix.
+GitHub Actions runs `python scripts/build_pack.py` and uploads the generated MCpack as an artifact.
 
 ## License
 

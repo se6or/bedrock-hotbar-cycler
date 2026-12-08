@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "size": 40,
+  "opacity": 0.8,
+  "position": {
+    "anchor": "bottom_right",
+    "offset_x": -24,
+    "offset_y": -112
+  },
+  "direction": "right"
+}

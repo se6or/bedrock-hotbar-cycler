@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Hotbar Cycler (0.1.15)",
+    "name": "Hotbar Cycler (0.1.16)",
     "description": "Hotbar cycler button with prevent_touch_input fix. Customize size, position, transparency, and on/off via the pack gear slider (subpack presets, distinct memory tiers).",
     "uuid": "d6a4c8d7-6a2f-4c3f-8d1a-1f0a3d6b9c21",
     "version": [
       0,
       1,
-      15
+      16
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         1,
-        15
+        16
       ]
     }
   ],

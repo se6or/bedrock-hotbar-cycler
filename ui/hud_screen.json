@@ -55,7 +55,9 @@
         "mapping_type": "pressed",
         "consume_event": true
       }
-    ]
+    ],
+    "sound_name": "",
+    "sound_volume": 0.0
   },
   "root_panel": {
     "modifications": [
@@ -128,6 +130,8 @@
         "mapping_type": "pressed",
         "consume_event": true
       }
-    ]
+    ],
+    "sound_name": "",
+    "sound_volume": 0.0
   }
 }

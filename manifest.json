@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Hotbar Cycler (0.1.19)",
+    "name": "Hotbar Cycler (0.1.20)",
     "description": "Hotbar cycler buttons (< and >) with prevent_touch_input fix. No subpack settings.",
     "uuid": "d6a4c8d7-6a2f-4c3f-8d1a-1f0a3d6b9c21",
     "version": [
       0,
       1,
-      19
+      20
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         1,
-        19
+        20
       ]
     }
   ],

@@ -2,12 +2,12 @@
 
 Experimental Minecraft Bedrock resource-pack prototype for mobile touch controls.
 
-## Current Build (0.1.12)
+## Current Build (0.1.13)
 - Inherits from `@common.button` with `default`, `hover`, and `pressed` states (enabling the standard `random.click` sound on activation).
 - Maps `button.menu_select` directly to `button.hotbar_inventory_right` with `consume_event: true`, `always_handle_pointer: true`, `focus_enabled: false`, and `default_focus_precedence: 10`.
 - **Fix for single-finger taps:** adds `prevent_touch_input: true` to the button. This documented Input property tells the touch layer that this element blocks touch input, so a tap on the button is not also treated as a camera-look/attack touch by the native handler. It was the one Input property not tried in 0.1.9 (which tried raw `button`, `@common.button`, `always_handle_pointer`, `consume_event`, and `inline_modal`).
 - Replaces the undefined `$white` variable with `[1.0, 1.0, 1.0]` to eliminate `Expected variable not found in ancestor tree: '$white'` warnings in the Content Log.
-- **In-game customization via subpack presets (0.1.12):** the pack ships 8 subpacks. In-game, open Settings → Resource Packs → tap the gear icon next to Hotbar Cycler → move the slider to pick a preset. The choice is saved per player by the game.
+- **In-game customization via subpack presets (0.1.13):** the pack ships 8 subpacks. In-game, open Settings → Resource Packs → tap the gear icon next to Hotbar Cycler → move the slider to pick a preset. The choice is saved per player by the game.
 
 ## Button presets (separate packs — recommended)
 The gear-slider subpack presets above did not reliably change the button on iPad (the button stayed the same after moving the slider, even with distinct memory tiers and global-only activation). The reliable alternative is a separate `.mcpack` per preset in `presets/`. Each preset pack has its own UUID and name (e.g. "Hotbar Cycler - Large"), so import the one you want and activate only that one:
@@ -53,7 +53,7 @@ The root `ui/hud_screen.json` is the same as "Default 40px", so selecting "no su
 ## In-game customization limitation
 Bedrock's manifest V3 pack-settings gear can expose toggles and sliders, but the documented Resource Pack setting queries (`query.get_pack_setting`, `query.is_pack_setting_enabled`, `query.is_pack_setting_selected`) are Molang queries. The documented execution contexts are entity/rendering systems (such as render controllers, animations, particles, and entity definitions), not JSON UI HUD layout properties. The Behavior Pack Script API can read Behavior Pack settings, but it does not provide a documented API for changing a Resource Pack's JSON UI controls at runtime.
 
-Therefore this project does not add fake in-game sliders for HUD size, opacity, position, or direction. Instead, 0.1.12 uses the documented subpack mechanism — the gear slider selects between complete `hud_screen.json` variants — which is a real, saved, in-game customization path for the button. Continuous per-property sliders (e.g. size and opacity independently at any value) would need a supported client-side UI/runtime mechanism that can apply the values to the HUD.
+Therefore this project does not add fake in-game sliders for HUD size, opacity, position, or direction. Instead, 0.1.13 uses the documented subpack mechanism — the gear slider selects between complete `hud_screen.json` variants — which is a real, saved, in-game customization path for the button. Continuous per-property sliders (e.g. size and opacity independently at any value) would need a supported client-side UI/runtime mechanism that can apply the values to the HUD.
 
 ## License
 MIT

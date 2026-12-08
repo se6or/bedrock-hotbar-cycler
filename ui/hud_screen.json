@@ -3,18 +3,31 @@
   "cycler_label": {
     "type": "label",
     "text": ">",
-    "size": ["100%", "100%"],
+    "size": [
+      "100%",
+      "100%"
+    ],
     "text_alignment": "center",
     "font_size": "large",
-    "color": [1.0, 1.0, 1.0],
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
     "layer": 91
   },
   "hotbar_cycler_button@common.button": {
     "$pressed_button_name": "button.hotbar_inventory_right",
-    "size": [40, 40],
+    "size": [
+      40,
+      40
+    ],
     "anchor_from": "bottom_right",
     "anchor_to": "bottom_right",
-    "offset": [-24, -112],
+    "offset": [
+      -12,
+      -132
+    ],
     "layer": 90,
     "alpha": 0.8,
     "focus_enabled": false,
@@ -23,9 +36,17 @@
     "consume_event": true,
     "prevent_touch_input": true,
     "controls": [
-      { "default@hud.cycler_label": {} },
-      { "hover@hud.cycler_label": {} },
-      { "pressed@hud.cycler_label": { "alpha": 0.5 } }
+      {
+        "default@hud.cycler_label": {}
+      },
+      {
+        "hover@hud.cycler_label": {}
+      },
+      {
+        "pressed@hud.cycler_label": {
+          "alpha": 0.5
+        }
+      }
     ],
     "button_mappings": [
       {

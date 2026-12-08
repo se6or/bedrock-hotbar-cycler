@@ -16,6 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build and validate MCpack
+        id: build
         run: python scripts/build_pack.py
 
       - name: Upload MCpack

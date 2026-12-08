@@ -1,26 +1,77 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Hotbar Cycler (0.1.11)",
-    "description": "Hotbar cycler button with prevent_touch_input fix. Customize size, position, transparency, and on/off via the pack gear slider (subpack presets).",
+    "name": "Hotbar Cycler (0.1.12)",
+    "description": "Hotbar cycler button with prevent_touch_input fix. Customize size, position, transparency, and on/off via the pack gear slider (subpack presets, distinct memory tiers).",
     "uuid": "d6a4c8d7-6a2f-4c3f-8d1a-1f0a3d6b9c21",
-    "version": [0, 1, 11],
-    "min_engine_version": [1, 21, 0]
+    "version": [
+      0,
+      1,
+      12
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
   },
-  "modules": [{
-    "type": "resources",
-    "uuid": "a7b9d2e4-3c6f-4a8b-9d1e-2f5c7a0b3d64",
-    "version": [0, 1, 11]
-  }],
-  "subpacks": [
-    { "folder_name": "small", "name": "Small 28px", "memory_tier": 0 },
-    { "folder_name": "large", "name": "Large 56px", "memory_tier": 0 },
-    { "folder_name": "clear", "name": "Transparent", "memory_tier": 0 },
-    { "folder_name": "solid", "name": "Opaque", "memory_tier": 0 },
-    { "folder_name": "middle", "name": "Bottom Middle", "memory_tier": 0 },
-    { "folder_name": "left", "name": "Left Side", "memory_tier": 0 },
-    { "folder_name": "hidden", "name": "Hidden (Off)", "memory_tier": 0 },
-    { "folder_name": "default", "name": "Default 40px", "memory_tier": 0 }
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a7b9d2e4-3c6f-4a8b-9d1e-2f5c7a0b3d64",
+      "version": [
+        0,
+        1,
+        12
+      ]
+    }
   ],
-  "metadata": {"authors": ["se6or"], "license": "MIT"}
+  "subpacks": [
+    {
+      "folder_name": "small",
+      "name": "Small 28px",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "large",
+      "name": "Large 56px",
+      "memory_tier": 1
+    },
+    {
+      "folder_name": "clear",
+      "name": "Transparent",
+      "memory_tier": 2
+    },
+    {
+      "folder_name": "solid",
+      "name": "Opaque",
+      "memory_tier": 3
+    },
+    {
+      "folder_name": "middle",
+      "name": "Bottom Middle",
+      "memory_tier": 4
+    },
+    {
+      "folder_name": "left",
+      "name": "Left Side",
+      "memory_tier": 5
+    },
+    {
+      "folder_name": "hidden",
+      "name": "Hidden (Off)",
+      "memory_tier": 6
+    },
+    {
+      "folder_name": "default",
+      "name": "Default 40px",
+      "memory_tier": 7
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "se6or"
+    ],
+    "license": "MIT"
+  }
 }

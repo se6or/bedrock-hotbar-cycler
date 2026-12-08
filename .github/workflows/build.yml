@@ -48,7 +48,7 @@ jobs:
 
           version_text = ".".join(str(part) for part in version)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"version={version_text}\\n")
+              out.write(f"version={version_text}\n")
 
           print(f"Validated resource pack version {version_text}")
           print("Valid JSON: manifest.json")

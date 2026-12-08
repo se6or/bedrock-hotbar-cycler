@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Hotbar Cycler (0.1.16)",
-    "description": "Hotbar cycler button with prevent_touch_input fix. Customize size, position, transparency, and on/off via the pack gear slider (subpack presets, distinct memory tiers).",
+    "name": "Hotbar Cycler (0.1.17)",
+    "description": "Hotbar cycler buttons (< and >) with prevent_touch_input fix. No subpack settings.",
     "uuid": "d6a4c8d7-6a2f-4c3f-8d1a-1f0a3d6b9c21",
     "version": [
       0,
       1,
-      16
+      17
     ],
     "min_engine_version": [
       1,
@@ -22,50 +22,8 @@
       "version": [
         0,
         1,
-        16
+        17
       ]
-    }
-  ],
-  "subpacks": [
-    {
-      "folder_name": "small",
-      "name": "Small 28px",
-      "memory_tier": 0
-    },
-    {
-      "folder_name": "large",
-      "name": "Large 56px",
-      "memory_tier": 1
-    },
-    {
-      "folder_name": "clear",
-      "name": "Transparent",
-      "memory_tier": 2
-    },
-    {
-      "folder_name": "solid",
-      "name": "Opaque",
-      "memory_tier": 3
-    },
-    {
-      "folder_name": "middle",
-      "name": "Bottom Middle",
-      "memory_tier": 4
-    },
-    {
-      "folder_name": "left",
-      "name": "Left Side",
-      "memory_tier": 5
-    },
-    {
-      "folder_name": "hidden",
-      "name": "Hidden (Off)",
-      "memory_tier": 6
-    },
-    {
-      "folder_name": "default",
-      "name": "Default 40px",
-      "memory_tier": 7
     }
   ],
   "metadata": {

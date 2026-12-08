@@ -2,22 +2,29 @@
 
 Experimental Minecraft Bedrock resource-pack prototype for mobile touch controls.
 
-## Goal
-Add one on-screen button that advances the selected hotbar slot by one position per tap.
+## Diagnostic 0.1.6
 
-## Prototype 0.1.4
-- Targets Minecraft Bedrock 1.26.62.
-- Adds pointer/input listening flags to the HUD button to test touch handling alongside the camera/look control.
-- Sets event consumption off on the button and its mapping to reduce interference with other touch controls.
-- Keeps the mapping to `button.hotbar_inventory_right`.
+- Removes the experimental pointer/input flags to isolate the touch mapping.
+- Maps `button.menu_select` directly to `button.hotbar_inventory_right`.
+- Uses the native hotbar-right action rather than the intermediate inventory-right action.
 
-## Important limitations
-This is an experimental JSON UI test, not a confirmed fix. The new input flags are documented JSON UI properties, but their behavior with simultaneous touches must be tested on the iPad. It does not yet include an in-game settings screen or adjustable size/opacity/direction.
+This is a diagnostic build, **not a confirmed one-finger touch fix**. It must be tested on the target iPad.
 
-JSON UI compatibility can change between Bedrock releases, and some newer interface screens are not editable through resource packs.
+## Test
 
-## Install and test
-Import the updated `.mcpack`, activate it in a test world's Resource Packs, and make sure only one Hotbar Cycler version is active. Test tapping the button with one finger while not touching the camera area. If the issue remains, report exactly what happens.
+1. Import this MCpack into a test world.
+2. Activate it and make sure older Hotbar Cycler packs are disabled.
+3. Tap the arrow once using only one finger, without touching the camera.
+4. Check whether the selected hotbar slot advances exactly one slot.
+
+The default `main` branch remains unchanged. This build does not claim to provide live in-game button customization.
+
+## In-game customization limitation
+
+Bedrock's pack-settings gear can expose toggles and sliders, but the documented Resource Pack setting queries are Molang queries. The documented execution contexts are entity/rendering systems (such as render controllers, animations, particles, and entity definitions), not JSON UI HUD layout properties. The Behavior Pack Script API can read Behavior Pack settings, but it does not provide a documented API for changing a Resource Pack's JSON UI controls at runtime.
+
+Therefore this project does not add fake in-game sliders for HUD size, opacity, position, or direction. A real implementation of those controls needs a supported client-side UI/runtime mechanism that can apply the values to the HUD.
 
 ## License
+
 MIT

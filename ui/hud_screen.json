@@ -8,10 +8,6 @@
     "offset": [-24, -112],
     "layer": 90,
     "alpha": 0.8,
-    "always_listen_to_input": true,
-    "always_handle_pointer": true,
-    "prevent_touch_input": false,
-    "consume_event": false,
     "controls": [
       {
         "arrow": {

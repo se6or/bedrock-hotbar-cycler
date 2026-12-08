@@ -1,16 +1,16 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Hotbar Cycler (Prototype 0.1.4)",
-    "description": "Experimental touch HUD button with multitouch input handling test for Bedrock 1.26.62.",
+    "name": "Hotbar Cycler (Diagnostic 0.1.6)",
+    "description": "Tests the direct native hotbar-right action on Bedrock mobile touch controls.",
     "uuid": "d6a4c8d7-6a2f-4c3f-8d1a-1f0a3d6b9c21",
-    "version": [0, 1, 4],
+    "version": [0, 1, 6],
     "min_engine_version": [1, 21, 0]
   },
   "modules": [{
     "type": "resources",
     "uuid": "a7b9d2e4-3c6f-4a8b-9d1e-2f5c7a0b3d64",
-    "version": [0, 1, 4]
+    "version": [0, 1, 6]
   }],
   "metadata": {"authors": ["se6or"], "license": "MIT"}
 }

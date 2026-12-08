@@ -8,11 +8,15 @@
     "offset": [-24, -112],
     "layer": 90,
     "alpha": 0.8,
+    "always_handle_pointer": true,
+    "consume_event": true,
+    "hover_enabled": true,
+    "prevent_touch_input": false,
     "controls": [
       {
         "arrow": {
           "type": "label",
-          "text": "›",
+          "text": ">",
           "size": ["100%", "100%"],
           "text_alignment": "center",
           "font_size": "large",
@@ -26,8 +30,7 @@
         "from_button_id": "button.menu_select",
         "to_button_id": "button.hotbar_inventory_right",
         "mapping_type": "pressed",
-        "button_up_right_of_first_refusal": true,
-        "consume_event": false
+        "consume_event": true
       }
     ]
   },

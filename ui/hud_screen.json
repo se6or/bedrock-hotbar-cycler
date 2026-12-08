@@ -21,6 +21,7 @@
     "default_focus_precedence": 10,
     "always_handle_pointer": true,
     "consume_event": true,
+    "prevent_touch_input": true,
     "controls": [
       { "default@hud.cycler_label": {} },
       { "hover@hud.cycler_label": {} },

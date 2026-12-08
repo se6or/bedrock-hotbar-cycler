@@ -9,6 +9,22 @@ Experimental Minecraft Bedrock resource-pack prototype for mobile touch controls
 - Replaces the undefined `$white` variable with `[1.0, 1.0, 1.0]` to eliminate `Expected variable not found in ancestor tree: '$white'` warnings in the Content Log.
 - **In-game customization via subpack presets (0.1.12):** the pack ships 8 subpacks. In-game, open Settings → Resource Packs → tap the gear icon next to Hotbar Cycler → move the slider to pick a preset. The choice is saved per player by the game.
 
+## Button presets (separate packs — recommended)
+The gear-slider subpack presets above did not reliably change the button on iPad (the button stayed the same after moving the slider, even with distinct memory tiers and global-only activation). The reliable alternative is a separate `.mcpack` per preset in `presets/`. Each preset pack has its own UUID and name (e.g. "Hotbar Cycler - Large"), so import the one you want and activate only that one:
+
+| File | Preset |
+|---|---|
+| `presets/Hotbar-Cycler-Default.mcpack` | Default 40px, bottom_right, alpha 0.8, On |
+| `presets/Hotbar-Cycler-Small.mcpack` | Small 28px |
+| `presets/Hotbar-Cycler-Large.mcpack` | Large 56px |
+| `presets/Hotbar-Cycler-Transparent.mcpack` | Transparent (alpha 0.35) |
+| `presets/Hotbar-Cycler-Opaque.mcpack` | Opaque (alpha 1.0) |
+| `presets/Hotbar-Cycler-Bottom-Middle.mcpack` | Bottom Middle position |
+| `presets/Hotbar-Cycler-Left-Side.mcpack` | Left Side position |
+| `presets/Hotbar-Cycler-Hidden-Off.mcpack` | Hidden (Off) |
+
+To switch presets: deactivate the current Hotbar Cycler pack, import the new preset `.mcpack`, activate it, and re-enter the world. Only one Hotbar Cycler pack should be active at a time.
+
 ## Button presets (gear slider)
 | Slider name | Size | Position | Transparency | Button |
 |---|---|---|---|---|

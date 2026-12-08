@@ -1,34 +1,35 @@
 {
   "namespace": "hud",
-  "hotbar_cycler_button": {
-    "type": "button",
+  "cycler_label": {
+    "type": "label",
+    "text": ">",
+    "size": ["100%", "100%"],
+    "text_alignment": "center",
+    "font_size": "large",
+    "color": [1.0, 1.0, 1.0],
+    "layer": 91
+  },
+  "hotbar_cycler_button@common.button": {
+    "$pressed_button_name": "button.hotbar_inventory_right",
     "size": [40, 40],
     "anchor_from": "bottom_right",
     "anchor_to": "bottom_right",
     "offset": [-24, -112],
     "layer": 90,
     "alpha": 0.8,
+    "focus_enabled": false,
+    "default_focus_precedence": 10,
     "always_handle_pointer": true,
     "consume_event": true,
-    "hover_enabled": true,
-    "prevent_touch_input": false,
     "controls": [
-      {
-        "arrow": {
-          "type": "label",
-          "text": ">",
-          "size": ["100%", "100%"],
-          "text_alignment": "center",
-          "font_size": "large",
-          "color": "$white",
-          "layer": 91
-        }
-      }
+      { "default@hud.cycler_label": {} },
+      { "hover@hud.cycler_label": {} },
+      { "pressed@hud.cycler_label": { "alpha": 0.5 } }
     ],
     "button_mappings": [
       {
         "from_button_id": "button.menu_select",
-        "to_button_id": "button.hotbar_inventory_right",
+        "to_button_id": "$pressed_button_name",
         "mapping_type": "pressed",
         "consume_event": true
       }

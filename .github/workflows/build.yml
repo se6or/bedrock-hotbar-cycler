@@ -2,7 +2,7 @@ name: Build Hotbar Cycler
 
 on:
   push:
-    branches: [main]
+    branches: ["main", "maintenance/**"]
   workflow_dispatch:
 
 permissions:
@@ -15,27 +15,59 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate pack JSON
+      - name: Validate manifest and JSON UI
+        id: validate
+        shell: bash
         run: |
           python - <<'PY'
           import json
-          for path in ("manifest.json", "ui/hud_screen.json"):
-              with open(path, encoding="utf-8") as file:
-                  json.load(file)
-              print(f"Valid JSON: {path}")
+          import os
+          import uuid
+
+          with open("manifest.json", encoding="utf-8") as f:
+              manifest = json.load(f)
+          with open("ui/hud_screen.json", encoding="utf-8") as f:
+              hud = json.load(f)
+
+          assert manifest.get("format_version") == 2, "Unexpected manifest format_version"
+          header = manifest["header"]
+          version = header["version"]
+          assert isinstance(version, list) and len(version) == 3, "Header version must be [major, minor, patch]"
+          assert manifest["modules"][0]["version"] == version, "Header and module versions must match"
+          uuid.UUID(header["uuid"])
+          uuid.UUID(manifest["modules"][0]["uuid"])
+
+          button = hud["hotbar_cycler_button"]
+          mappings = button["button_mappings"]
+          assert any(
+              item.get("from_button_id") == "button.menu_select"
+              and item.get("to_button_id") == "button.hotbar_inventory_right"
+              and item.get("mapping_type") == "pressed"
+              for item in mappings
+          ), "Expected hotbar_inventory_right pressed mapping was not found"
+
+          version_text = ".".join(str(part) for part in version)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"version={version_text}\\n")
+
+          print(f"Validated resource pack version {version_text}")
+          print("Valid JSON: manifest.json")
+          print("Valid JSON: ui/hud_screen.json")
           PY
 
       - name: Package resource pack
+        env:
+          PACK_VERSION: ${{ steps.validate.outputs.version }}
         run: |
           mkdir -p dist/package/ui
           cp manifest.json dist/package/
           cp ui/hud_screen.json dist/package/ui/
           cd dist/package
-          zip -r ../Hotbar-Cycler-0.1.2.mcpack .
+          zip -r "../Hotbar-Cycler-${PACK_VERSION}.mcpack" .
 
       - name: Upload MCpack
         uses: actions/upload-artifact@v4
         with:
-          name: Hotbar-Cycler-0.1.2
-          path: dist/Hotbar-Cycler-0.1.2.mcpack
+          name: Hotbar-Cycler-${{ steps.validate.outputs.version }}
+          path: dist/Hotbar-Cycler-${{ steps.validate.outputs.version }}.mcpack
           if-no-files-found: error

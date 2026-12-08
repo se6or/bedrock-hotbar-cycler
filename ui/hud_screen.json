@@ -24,9 +24,10 @@
     "button_mappings": [
       {
         "from_button_id": "button.menu_select",
-        "to_button_id": "button.inventory_right",
+        "to_button_id": "button.hotbar_inventory_right",
         "mapping_type": "pressed",
-        "button_up_right_of_first_refusal": true
+        "button_up_right_of_first_refusal": true,
+        "consume_event": false
       }
     ]
   },

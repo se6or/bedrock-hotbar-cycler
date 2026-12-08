@@ -1,16 +1,35 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Hotbar Cycler (Diagnostic 0.1.10)",
-    "description": "Adds prevent_touch_input: true so a single-finger tap reaches the @common.button instead of the native camera-look handler on Bedrock mobile touch controls.",
+    "name": "Hotbar Cycler (0.1.20)",
+    "description": "Hotbar cycler buttons (< and >) with prevent_touch_input fix. No subpack settings.",
     "uuid": "d6a4c8d7-6a2f-4c3f-8d1a-1f0a3d6b9c21",
-    "version": [0, 1, 10],
-    "min_engine_version": [1, 21, 0]
+    "version": [
+      0,
+      1,
+      20
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
   },
-  "modules": [{
-    "type": "resources",
-    "uuid": "a7b9d2e4-3c6f-4a8b-9d1e-2f5c7a0b3d64",
-    "version": [0, 1, 10]
-  }],
-  "metadata": {"authors": ["se6or"], "license": "MIT"}
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a7b9d2e4-3c6f-4a8b-9d1e-2f5c7a0b3d64",
+      "version": [
+        0,
+        1,
+        20
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "se6or"
+    ],
+    "license": "MIT"
+  }
 }
